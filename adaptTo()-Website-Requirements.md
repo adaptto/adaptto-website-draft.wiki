@@ -31,24 +31,24 @@
   * The schedule is a smart feature building automatically based on talk pages with metadata and duration, and additional non-talk schedule elements (e.g. breaks), automatically calculating the schedule and timings. partial parallel tracks are supported as well e.g. https://adapt.to/2020/en/schedule.html#day-1, https://adapt.to/2020/en/schedule.html#day-3
   * The speakers are maintained separately in a "speaker database" (currently content fragments) with reference to speaker image, bio and some metadata. A versioning feature is implemented because the speaker metadata may change over time (esp. company employment/association), but we keep one speaker object which displays different data in different yearly editions of the conference (but all related talks).
   * The speaker listing is build automatically based on the speaker assignments in all talks in the current year. The speaker detail page lists all talks of the current year, but also links to all talks from other years.
-  * The talk archive lists all talks from all years an can be filter by tags, year, speaker. Additional a full text search is supported, which currently searches the metadata of all talks (including the talk description), but not the binary files (presentations).
+  * The talk archive lists all talks from all years an can be filtered by tags, year, speaker. Additional a full text search is supported, which currently searches the metadata of all talks (including the talk description), but not the binary files (presentations).
   * Image gallery automatically lists all images in an asset folder, they are not uploaded/maintained individually in the gallery page
   * Different views of the schedule e.g. for live agenda monitors during the conference
   * Usercentrics Consent Management with automatic blocking of features if not consent is given (youtube, newsletter, ticketshop, google maps)
 
 ## Editorial Use Cases
-* We have two different of target audience for maintaining the information in the websites: Marketing Users and Schedule/Talk Maintainers
+* We have two different target audiences for maintaining the websites: Marketing Users and Schedule/Talk Maintainers
 * The marketing users mainly write texts, upload content images, create new pages etc., the usual business user CMS stuff
-* The Schedule/Talk maintainers work more with well-structured data: speaker, talks, schedule planning, associations to presentations, code downloads, talk videos
+* The Schedule/Talk maintainers work more with well-structured data: speaker, talks, schedule planning, associations to presentations, code downloads, talk videos. But the talk details and speaker bios also include formatted text.
 
 ## Architectural Aspects
 * We have different "media formats" (aspect ratios, resolutions) on the website. The original images may have to be cropped, although currently they are usually pre-cropped, but it would be nice to do this in the application (as it is possible with AEM).
-* The speaker data and speaker portraits is maintained independently of the yearly editions, the other data ans assets are usually directly associated with a yearly edition of the websites.
+* The speaker data and speaker portraits is maintained independently of the yearly editions, the other data and assets are usually directly associated with a yearly edition of the websites.
 * Main navigation and footer navigation is built automatically. Part of the navigation is a list of all yearly editions which is also built automatically.
 * Context-aware configuration is used to maintain some configurations across all years, some per yearly edition
 * There is currently no "user-generated content", although it would be nice to build on an architecture that allows this in the future. Example use cases: integrate feedback/evaluation sheet in website, talk ratings in talk details etc. - ensure that each user can do this only once with an anonymous key or other super-lightweight feature
 * Talk archive looks up all talk data from all yearly editions. The tag/year/speaker filtering is done on the client-side, but the full text search is executed on the server site (currently in with oak with JCR full text search)
-* It would be nice to re-use the existing URL structure which is already quite short and useful (.html could be left out, with a redirect which it is used from old bookmarks)
-* We have a set of short redirect rules currently maintained in dispatcher config like https://adapt.to/cfp, https://adapt.to/tickets pointing to the current year, and the same for previous years e.g. https://adapt.to/2019/call-for-papers
+* It would be nice to re-use the existing URL structure which is already quite short and useful (.html could be left out, with a redirect if its still used)
+* We have a set of short redirect rules currently maintained in dispatcher config like https://adapt.to/cfp, https://adapt.to/tickets pointing to the current year, and some for previous years e.g. https://adapt.to/2019/call-for-papers
 * The existing website does not implement SEO best practices (except using nice URLs and semantic markup)
 * The existing website has a very old FE implementation. We are planning to replacing it anyways, probably with a new Vue-based FE.
